@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SpendWise | Personal Finance</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2 class="logo">Spend<span>Wise.</span></h2>
+
+            <p class="menu-title">MENU</p>
+
+            <nav>
+                <a class="active" href="#dashboard">▦ Dashboard</a>
+                <a href="#transactions">↗ Transactions</a>
+                <a href="#analytics">▤ Analytics</a>
+                <a href="#settings">⚙ Settings</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Personal Finance Manager</p>
+                <small>Take control of your money.</small>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="dashboard">
+
+            <header class="topbar">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's your financial overview.</p>
+                </div>
+
+                <div class="currency-control" id="settings">
+                    <label for="currency">Currency</label>
+
+                    <select id="currency">
+                        <option value="MUR">MUR (Rs)</option>
+                        <option value="INR">INR (₹)</option>
+                        <option value="USD">USD ($)</option>
+                        <option value="EUR">EUR (€)</option>
+                        <option value="GBP">GBP (£)</option>
+                        <option value="AUD">AUD (A$)</option>
+                        <option value="CAD">CAD (C$)</option>
+                        <option value="ZAR">ZAR (R)</option>
+                        <option value="AED">AED (د.إ)</option>
+                        <option value="SGD">SGD (S$)</option>
+                    </select>
+                </div>
+
+            </header>
+
+            <!-- Summary Cards -->
+            <section class="summary">
+
+                <div class="card balance">
+                    <p>Total Balance</p>
+                    <h2 id="balance">Rs 0.00</h2>
+                    <small>Available balance</small>
+                </div>
+
+                <div class="card">
+                    <p>Total Income</p>
+                    <h2 id="income">Rs 0.00</h2>
+                    <small class="positive">↗ Money received</small>
+                </div>
+
+                <div class="card">
+                    <p>Total Expenses</p>
+                    <h2 id="expenses">Rs 0.00</h2>
+                    <small class="negative">↘ Money spent</small>
+                </div>
+
+            </section>
+
+<!-- Monthly Budget -->
+<section class="panel budget-panel" id="budget-section">
+    <h3>Monthly Budget</h3>
+    <p class="subtitle">Set your monthly spending limit.</p>
+
+    <div class="budget-input">
+        <label for="monthly-budget-input">Your monthly budget</label>
+        <input
+            type="number"
+            id="monthly-budget-input"
+            placeholder="Enter budget amount"
+            min="1"
+            step="0.01"
+        >
+        <button type="button" id="save-budget-btn">
+            Save Budget
+        </button>
+    </div>
+
+    <div class="budget-details">
+        <p>Spent: <strong id="budget-spent">Rs 0.00</strong></p>
+        <p>Remaining: <strong id="budget-remaining">Rs 0.00</strong></p>
+    </div>
+
+    <div class="budget-progress-track">
+        <div id="budget-progress-bar"></div>
+    </div>
+
+    <small id="budget-message">
+        Set a budget to start tracking your spending.
+    </small>
+</section>
+
+  
+  
+            <!-- Main Sections -->
+            <section class="content-grid">
+
+                <!-- Add Transaction -->
+                <div class="panel">
+
+                    <h3>Add New Transaction</h3>
+                    <p class="subtitle">Record your income or expenses.</p>
+
+                    <form id="expense-form">
+
+                        <label for="description">Description</label>
+                        <input
+                            type="text"
+                            id="description"
+                            placeholder="e.g. Grocery shopping"
+                            maxlength="80"
+                            required
+                        >
+
+                        <label for="amount">Amount</label>
+                        <input
+                            type="number"
+                            id="amount"
+                            placeholder="Enter amount"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+
+                        <label for="transaction-date">Date</label>
+                        <input
+                            type="date"
+                            id="transaction-date"
+                            required
+                        >
+
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="Food">Food</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Education">Education</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Health">Health</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <label for="type">Transaction Type</label>
+                        <select id="type" required>
+                            <option value="Expense">Expense</option>
+                            <option value="Income">Income</option>
+                        </select>
+
+                        <button type="submit" id="submit-button">
+                            + Add Transaction
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <!-- Transaction History -->
+                <div class="panel transactions" id="transactions">
+
+                    <h3>Recent Transactions</h3>
+                    <p class="subtitle">Your latest financial activity.</p>
+
+                    <div class="filters">
+
+                        <input
+                            type="search"
+                            id="search-input"
+                            placeholder="Search transactions..."
+                        >
+
+                        <select id="type-filter">
+                            <option value="All">All Transactions</option>
+                            <option value="Income">Income</option>
+                            <option value="Expense">Expense</option>
+                        </select>
+
+                        <select id="category-filter">
+                            <option value="All">All Categories</option>
+                            <option value="Food">Food</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Education">Education</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Health">Health</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                    </div>
+<button id="export-btn" class="export-btn">
+    ↓ Export Transactions (CSV)
+</button>
+                    <div id="transaction-list">
+                        <p class="empty">No transactions yet.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Monthly Analytics -->
+            <section class="panel chart-panel" id="analytics">
+
+                <h3>Monthly Spending</h3>
+                <p class="subtitle">
+                    Your expenses by category this month.
+                </p>
+
+                <canvas id="spending-chart"></canvas>
+
+            </section>
+
+            <footer>
+                SpendWise © 2026 · Manage your money smarter.
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
